@@ -564,7 +564,7 @@
     <section class="grid">
 
       <article class="card">
-        <h2><span data-i18n="card.ice_slide.title">P2氷滑り練習</span> <span class="badge-new" data-i18n="badge.new">NEW</span></h2>
+        <h2><span data-i18n="card.ice_slide.title">P2氷滑り練習</span></h2>
         <p data-i18n="card.ice_slide.desc">絶エデンP2の氷滑りを、立ち位置やカメラ角度を変えながら反復できる練習ページです。</p>
         <div class="tags">
           <span class="tag" data-tag-key="eden" data-i18n="tag.eden">絶エデン</span>
@@ -581,6 +581,32 @@
   </div>
   </section>
 
+  <section class="raid-section" data-raid="絶オメガ検証戦">
+    <div class="raid-head"><span class="raid-name" data-i18n="raid.omega">絶オメガ検証戦</span><span class="raid-count"></span></div>
+
+  <!-- P1 -->
+  <div class="phase-group" data-phase="P1">
+    <div class="phase-head"><span class="p">P1</span><span class="phase-count"></span></div>
+    <section class="grid">
+
+      <article class="card">
+        <h2><span data-i18n="card.program_loop.title">P1サークルプログラム練習</span> <span class="badge-new" data-i18n="badge.new">NEW</span></h2>
+        <p data-i18n="card.program_loop.desc">絶オメガ検証戦P1のサークルプログラムを反復できる練習ページです。</p>
+        <div class="tags">
+          <span class="tag" data-tag-key="omega" data-i18n="tag.omega">絶オメガ検証戦</span>
+          <span class="tag" data-tag-key="p1" data-i18n="tag.p1">P1</span>
+          <span class="tag" data-tag-key="program_loop" data-i18n="tag.program_loop">サークルプログラム</span>
+        </div>
+        <div class="buttons">
+          <a class="button" href="https://pilsnerdrinker.github.io/practice-program-loop/" target="_blank" rel="noopener"><span data-i18n="button.open">開く</span></a>
+          <a class="button secondary" href="https://github.com/pilsnerdrinker/practice-program-loop" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+    </section>
+  </div>
+  </section>
+
   <p id="emptyResult" class="empty-result" data-i18n="search.empty">該当するページがありません。</p>
 
   <h2 class="section-title" data-i18n="memo.title">メモ</h2>
@@ -590,23 +616,11 @@
 
   <h2 class="section-title" data-i18n="updates.title">最近の更新</h2>
   <ul>
+    <li data-i18n="update.program_loop">2026-12-11 絶オメガ検証戦P1サークルプログラム練習を追加しました。</li>
     <li data-i18n="update.ice_slide_link_lang">2026-09-04 氷滑りの開くリンクを表示言語に合わせて切り替えるようにしました。</li>
     <li data-i18n="update.ice_slide">2026-09-04 絶エデンP2氷滑り練習を追加しました。</li>
-
     <li data-i18n="update.missing_p5">2026-07-10 P5ミッシング練習を追加しました。</li>
-
-
     <li data-i18n="update.dancingmad_tag">2026-07-10 英語版の絶妖星乱舞タグをDancing Mad (Ultimate)に修正しました。</li>
-
-
-
-    <li data-i18n="update.cheatsheet_translation">2026-07-10 カンペの英訳をCheat Sheetに変更しました。</li>
-
-
-
-
-
-
   </ul>
 </main>
 
@@ -624,6 +638,12 @@
     (() => {
       const I18N = {
         ja: {
+          "raid.omega": "絶オメガ検証戦",
+          "tag.omega": "絶オメガ検証戦",
+          "tag.program_loop": "サークルプログラム",
+          "card.program_loop.title": "P1サークルプログラム練習",
+          "card.program_loop.desc": "絶オメガ検証戦P1のサークルプログラムを反復できる練習ページです。",
+          "update.program_loop": "2026-12-11 絶オメガ検証戦P1サークルプログラム練習を追加しました。",
           "hero.kicker": "ff14高難易度練習アプリ・シミュレーター ／ 個人制作・非公式",
           "hero.title": "レイド用メモ・練習ページ",
           "notice.priority": "※ 処理法は各固定・募集の採用マクロを優先してください。",
@@ -725,6 +745,12 @@
           "tag.philippines": "フィリピン箱式"
         },
         en: {
+          "raid.omega": "The Omega Protocol (Ultimate)",
+          "tag.omega": "The Omega Protocol (Ultimate)",
+          "tag.program_loop": "Program Loop",
+          "card.program_loop.title": "P1 Program Loop Practice",
+          "card.program_loop.desc": "Practice Program Loop in P1 of The Omega Protocol (Ultimate).",
+          "update.program_loop": "2026-12-11 Added P1 Program Loop Practice for The Omega Protocol (Ultimate).",
           "hero.kicker": "FFXIV high-end duty practice apps / fan-made & unofficial",
           "hero.title": "Raid notes & practice pages",
           "notice.priority": "※ Please follow the strategy or macro used by your group or party finder.",
@@ -839,7 +865,7 @@
       const selectedTagKeys = new Set();
 
       const normalize = value => value.toLowerCase().replace(/\s+/g, '');
-      const visibleFilterTagKeys = ['top', 'eden', 'p5', 'p4', 'p3', 'p3_early', 'p3_late', 'p2', 'p1', 'exa'];
+      const visibleFilterTagKeys = ['top', 'eden', 'omega', 'p5', 'p4', 'p3', 'p3_early', 'p3_late', 'p2', 'p1', 'exa'];
       const existingTagKeys = new Set(cards.flatMap(card =>
         Array.from(card.querySelectorAll('.tag'), tag => tag.dataset.tagKey).filter(Boolean)
       ));
